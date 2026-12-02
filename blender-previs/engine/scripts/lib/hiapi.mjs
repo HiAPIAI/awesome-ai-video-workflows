@@ -380,8 +380,8 @@ function validateGenerationRequest(payload) {
   if (!["480p", "720p", "1080p", "4k"].includes(input.resolution)) throw new Error("Request input.resolution is invalid.");
   if (!["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "adaptive"].includes(input.aspect_ratio)) throw new Error("Request input.aspect_ratio is invalid.");
   if (typeof input.generate_audio !== "boolean") throw new Error("Request input.generate_audio must be a boolean.");
-  if (input.seed !== undefined && (!Number.isInteger(input.seed) || input.seed < 0 || input.seed > 2147483647)) {
-    throw new Error("Request input.seed must be an integer from 0 to 2147483647.");
+  for (const field of ["seed", "nsfw_checker"]) {
+    if (input[field] !== undefined) throw new Error(`Request input.${field} is not supported: the live seedance-2.0 API rejects it. Remove it.`);
   }
   if (input.first_frame_url || input.last_frame_url) throw new Error("Previs reference mode cannot be mixed with first_frame_url or last_frame_url.");
 }
