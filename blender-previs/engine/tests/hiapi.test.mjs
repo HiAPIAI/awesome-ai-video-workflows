@@ -613,8 +613,8 @@ test("request placeholder, audio flag, seed, and video container are validated",
     assert.throws(() => prepareRequest(audio, video), /generate_audio.*boolean/i);
 
     const seed = structuredClone(template);
-    seed.input.seed = -1;
-    assert.throws(() => prepareRequest(seed, video), /seed.*integer/i);
+    seed.input.seed = 7;
+    assert.throws(() => prepareRequest(seed, video), /input.seed is not supported/);
 
     const fakeVideo = path.join(directory, "fake.mp4");
     fs.writeFileSync(fakeVideo, Buffer.alloc(20));

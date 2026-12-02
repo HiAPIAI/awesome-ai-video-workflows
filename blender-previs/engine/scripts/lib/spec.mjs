@@ -204,7 +204,7 @@ function validateSeedance(seedance, fail) {
   stringBetween(seedance.style, 20, 2000, "seedance.style", fail);
   stringArray(seedance.continuity, 5, "seedance.continuity", fail);
   stringArray(seedance.avoid, 3, "seedance.avoid", fail);
-  if (seedance.seed !== undefined) integerRange(seedance.seed, 0, 2147483647, "seedance.seed", fail);
+  if (seedance.seed !== undefined) fail("seedance.seed", "is not supported: the live seedance-2.0 API rejects input.seed. Remove it.");
 }
 
 export function compileShotSpec(spec) {
@@ -248,7 +248,6 @@ export function compileShotSpec(spec) {
       resolution: spec.seedance.resolution,
       aspect_ratio: spec.seedance.aspectRatio,
       generate_audio: spec.seedance.generateAudio,
-      ...(spec.seedance.seed === undefined ? {} : { seed: spec.seedance.seed }),
     },
   };
   const sourceHash = sha256(canonicalJson(spec));
