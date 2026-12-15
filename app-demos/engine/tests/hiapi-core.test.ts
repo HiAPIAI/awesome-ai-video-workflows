@@ -8,6 +8,7 @@ import {spawn} from 'node:child_process';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {
+  assertTrustedApiTarget,
   bindApiIdentity,
   downloadOutput,
   ensurePendingJournal,
@@ -19,6 +20,14 @@ import type {HiapiRequest} from '../src/contracts/types.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const fakeKey = 'mock-only-secret-api-key';
+
+test('paid requests trust the current HiAPI host and require opt-in for custom origins', () => {
+  assert.doesNotThrow(() => assertTrustedApiTarget('https://api.hiapi.sh/', false));
+  for (const host of ['api.hiapi.ai', 'apidev.hiapi.ai', 'proxy.example']) {
+    assert.throws(() => assertTrustedApiTarget(`https://${host}`, false), /official HiAPI hosts/);
+    assert.doesNotThrow(() => assertTrustedApiTarget(`https://${host}`, true));
+  }
+});
 
 test('preflight is deterministic and changes with the exact body or endpoint', () => {
   const request = requestFixture();
@@ -290,7 +299,7 @@ test('pending journals bind the credential without persisting it and enforce the
     const token = 'a'.repeat(64);
     const file = pendingJournalPath(directory, token);
     const input = {
-      endpoint: 'https://api.hiapi.ai/v1/tasks',
+      endpoint: 'https://api.hiapi.sh/v1/tasks',
       preflightToken: token,
       requestHash: 'b'.repeat(64),
       apiIdentityBinding: bindApiIdentity(fakeKey, token),

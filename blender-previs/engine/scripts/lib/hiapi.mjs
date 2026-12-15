@@ -17,7 +17,7 @@ const maxMediaBytes = 90 * 1024 * 1024;
 const maxRequestBytes = 127 * 1024 * 1024;
 const maxDownloadBytes = 1024 * 1024 * 1024;
 const maxJsonResponseBytes = 2 * 1024 * 1024;
-const officialApiHosts = new Set(["api.hiapi.ai", "apidev.hiapi.ai"]);
+const officialApiHosts = new Set(["api.hiapi.sh"]);
 const pendingRetryWindowMs = 23 * 60 * 60 * 1000;
 const ambiguousSubmissionStatuses = new Set([408, 409, 422, 425, 429]);
 
@@ -49,7 +49,7 @@ export function prepareRequest(template, videoFile, options = {}) {
     : ["{{PREVIS_VIDEO}}"];
   const summaryPayload = structuredClone(payload);
   summaryPayload.input.reference_video_urls = [`local://${media.name}#sha256=${media.sha256}&bytes=${media.bytes}`];
-  const baseUrl = assertSafeBaseUrl(options.baseUrl || "https://api.hiapi.ai");
+  const baseUrl = assertSafeBaseUrl(options.baseUrl || "https://api.hiapi.sh");
   const summary = { endpoint: `${baseUrl}/v1/tasks`, method: "POST", media, payload: summaryPayload };
   const preflightToken = sha256(canonicalJson(summary));
   const requestHash = sha256(canonicalJson(template));
