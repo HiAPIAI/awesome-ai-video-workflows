@@ -120,8 +120,7 @@
         "generateAudio": { "type": "boolean" },
         "style": { "type": "string", "minLength": 20, "maxLength": 2000 },
         "continuity": { "type": "array", "minItems": 1, "maxItems": 32, "items": { "type": "string", "minLength": 5, "maxLength": 500 } },
-        "avoid": { "type": "array", "minItems": 1, "maxItems": 32, "items": { "type": "string", "minLength": 3, "maxLength": 500 } },
-        "seed": { "type": "integer", "minimum": 0, "maximum": 2147483647 }
+        "avoid": { "type": "array", "minItems": 1, "maxItems": 32, "items": { "type": "string", "minLength": 3, "maxLength": 500 } }
       },
       "additionalProperties": false
     }

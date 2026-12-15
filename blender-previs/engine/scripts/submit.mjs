@@ -10,7 +10,7 @@ try {
   const allowedNames = new Set([...booleanNames, "request", "video", "confirm-preflight", "resume", "out-dir", "base-url", "poll-interval-ms", "poll-timeout-ms"]);
   const { options, positionals } = parseArgs(process.argv.slice(2), booleanNames, allowedNames);
   if (positionals.length) usage("Positional arguments are not supported.");
-  const baseUrl = assertSafeBaseUrl(String(options["base-url"] || process.env.HIAPI_BASE_URL || "https://api.hiapi.ai"));
+  const baseUrl = assertSafeBaseUrl(String(options["base-url"] || process.env.HIAPI_BASE_URL || "https://api.hiapi.sh"));
   const outputDir = path.resolve(options["out-dir"] || "outputs/hiapi");
   if (options.resume) {
     if (options.request || options.video || options["confirm-preflight"] || options["no-wait"]) usage("--resume cannot be combined with submit options.");

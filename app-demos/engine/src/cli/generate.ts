@@ -54,7 +54,7 @@ try {
   }
   if (positionals.length > 0 || !values['out-dir']) throw new Error(`--out-dir is required and positional arguments are not accepted.\n${usage}`);
 
-  const baseUrl = assertSafeBaseUrl(values['base-url'] ?? process.env.HIAPI_BASE_URL ?? 'https://api.hiapi.ai');
+  const baseUrl = assertSafeBaseUrl(values['base-url'] ?? process.env.HIAPI_BASE_URL ?? 'https://api.hiapi.sh');
   const allowCustom = values['allow-custom-base-url'] ?? false;
   const pollOptions = {
     pollIntervalMs: optionalInteger(values['poll-interval-ms'], 'poll interval'),

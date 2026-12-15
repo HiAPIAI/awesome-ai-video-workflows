@@ -143,3 +143,12 @@ test("large Euler steps remain legal but explain Blender's unwrapped rotation se
 function cloneWarehouse() {
   return structuredClone(warehouse);
 }
+
+test("seedance.seed is rejected because the live seedance-2.0 schema has no seed", () => {
+  const withSeed = structuredClone(warehouse);
+  withSeed.seedance.seed = 7;
+  assert.ok(validateShotSpec(withSeed).errors.some((error) => /seedance\.seed: is not supported/.test(error)));
+  for (const field of Object.keys(compileShotSpec(warehouse).request.input)) {
+    assert.ok(["prompt", "reference_video_urls", "duration", "resolution", "aspect_ratio", "generate_audio"].includes(field), field);
+  }
+});

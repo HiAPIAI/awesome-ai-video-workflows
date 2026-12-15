@@ -17,7 +17,7 @@ const maxMediaBytes = 90 * 1024 * 1024;
 const maxRequestBytes = 127 * 1024 * 1024;
 const maxDownloadBytes = 1024 * 1024 * 1024;
 const maxJsonResponseBytes = 2 * 1024 * 1024;
-const officialApiHosts = new Set(["api.hiapi.ai"]);
+const officialApiHosts = new Set(["api.hiapi.sh"]);
 const pendingRetryWindowMs = 23 * 60 * 60 * 1000;
 const ambiguousSubmissionStatuses = new Set([408, 409, 422, 425, 429]);
 
@@ -49,7 +49,7 @@ export function prepareRequest(template, videoFile, options = {}) {
     : ["{{PREVIS_VIDEO}}"];
   const summaryPayload = structuredClone(payload);
   summaryPayload.input.reference_video_urls = [`local://${media.name}#sha256=${media.sha256}&bytes=${media.bytes}`];
-  const baseUrl = assertSafeBaseUrl(options.baseUrl || "https://api.hiapi.ai");
+  const baseUrl = assertSafeBaseUrl(options.baseUrl || "https://api.hiapi.sh");
   const summary = { endpoint: `${baseUrl}/v1/tasks`, method: "POST", media, payload: summaryPayload };
   const preflightToken = sha256(canonicalJson(summary));
   const requestHash = sha256(canonicalJson(template));
@@ -380,8 +380,8 @@ function validateGenerationRequest(payload) {
   if (!["480p", "720p", "1080p", "4k"].includes(input.resolution)) throw new Error("Request input.resolution is invalid.");
   if (!["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "adaptive"].includes(input.aspect_ratio)) throw new Error("Request input.aspect_ratio is invalid.");
   if (typeof input.generate_audio !== "boolean") throw new Error("Request input.generate_audio must be a boolean.");
-  if (input.seed !== undefined && (!Number.isInteger(input.seed) || input.seed < 0 || input.seed > 2147483647)) {
-    throw new Error("Request input.seed must be an integer from 0 to 2147483647.");
+  for (const field of ["seed", "nsfw_checker"]) {
+    if (input[field] !== undefined) throw new Error(`Request input.${field} is not supported: the live seedance-2.0 API rejects it. Remove it.`);
   }
   if (input.first_frame_url || input.last_frame_url) throw new Error("Previs reference mode cannot be mixed with first_frame_url or last_frame_url.");
 }

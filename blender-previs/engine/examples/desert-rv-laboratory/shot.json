@@ -120,7 +120,6 @@
       "fast camera movement, cuts, handheld shake, or lens changes",
       "extra people, weapons, text overlays, or readable labels",
       "retaining simplified primitive geometry in the final generated shot"
-    ],
-    "seed": 31415926
+    ]
   }
 }

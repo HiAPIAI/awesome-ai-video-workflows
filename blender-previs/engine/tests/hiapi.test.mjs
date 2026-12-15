@@ -43,13 +43,13 @@ test("preflight token binds request, endpoint, and stable MP4 bytes without logg
   try {
     const video = path.join(directory, "previs.mp4");
     fs.writeFileSync(video, minimalMp4(1));
-    const first = prepareRequest(template, video, { embedMedia: true, baseUrl: "https://api.hiapi.ai" });
-    const second = prepareRequest(template, video, { embedMedia: true, baseUrl: "https://api.hiapi.ai/" });
+    const first = prepareRequest(template, video, { embedMedia: true, baseUrl: "https://api.hiapi.sh" });
+    const second = prepareRequest(template, video, { embedMedia: true, baseUrl: "https://api.hiapi.sh/" });
     const development = prepareRequest(template, video, { baseUrl: "https://proxy.example" });
 
     assert.equal(first.preflightToken, second.preflightToken);
     assert.notEqual(first.preflightToken, development.preflightToken);
-    assert.equal(first.summary.endpoint, "https://api.hiapi.ai/v1/tasks");
+    assert.equal(first.summary.endpoint, "https://api.hiapi.sh/v1/tasks");
     assert.equal(development.summary.endpoint, "https://proxy.example/v1/tasks");
     assert.match(first.payload.input.reference_video_urls[0], /^data:video\/mp4;base64,/);
     assert.doesNotMatch(JSON.stringify(first.summary), /base64/);
@@ -97,12 +97,15 @@ test("paid review gate binds the exact request and video to completed human revi
 });
 
 test("trusted API targets require an official host or explicit custom-target approval", () => {
-  assert.equal(assertTrustedApiTarget("https://api.hiapi.ai/"), "https://api.hiapi.ai");
+  assert.equal(assertTrustedApiTarget("https://api.hiapi.sh/"), "https://api.hiapi.sh");
+  for (const host of ["api.hiapi.ai", "apidev.hiapi.ai"]) {
+    assert.throws(() => assertTrustedApiTarget(`https://${host}`), /custom HIAPI_BASE_URL/);
+  }
   assert.equal(assertTrustedApiTarget("http://[::1]:3000"), "http://[::1]:3000");
   assert.throws(() => assertTrustedApiTarget("https://proxy.example"), /custom HIAPI_BASE_URL/);
   assert.equal(assertTrustedApiTarget("https://proxy.example", true), "https://proxy.example");
-  assert.throws(() => assertSafeBaseUrl("https://api.hiapi.ai/v1"), /without a path/);
-  assert.throws(() => assertSafeBaseUrl("https://api.hiapi.ai?target=other"), /query parameters/);
+  assert.throws(() => assertSafeBaseUrl("https://api.hiapi.sh/v1"), /without a path/);
+  assert.throws(() => assertSafeBaseUrl("https://api.hiapi.sh?target=other"), /query parameters/);
   assert.throws(() => assertSafeBaseUrl("http://api.example.test"), /must use HTTPS/);
 });
 
@@ -161,7 +164,7 @@ test("pending journal preserves its first attempt and expires before server idem
   try {
     const file = path.join(directory, "preflight-token.pending.json");
     const journal = {
-      endpoint: "https://api.hiapi.ai/v1/tasks",
+      endpoint: "https://api.hiapi.sh/v1/tasks",
       preflightToken: idempotencyKey,
       apiIdentityBinding: bindApiIdentity("account-a-key", idempotencyKey),
     };
@@ -612,8 +615,8 @@ test("request placeholder, audio flag, seed, and video container are validated",
     assert.throws(() => prepareRequest(audio, video), /generate_audio.*boolean/i);
 
     const seed = structuredClone(template);
-    seed.input.seed = -1;
-    assert.throws(() => prepareRequest(seed, video), /seed.*integer/i);
+    seed.input.seed = 7;
+    assert.throws(() => prepareRequest(seed, video), /input.seed is not supported/);
 
     const fakeVideo = path.join(directory, "fake.mp4");
     fs.writeFileSync(fakeVideo, Buffer.alloc(20));

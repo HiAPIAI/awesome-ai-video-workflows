@@ -51,7 +51,7 @@ export function validateHiapiRequest(value: unknown): HiapiRequest {
   return value as unknown as HiapiRequest;
 }
 
-export function prepareHiapiRequest(request: HiapiRequest, baseUrlValue = 'https://api.hiapi.ai'): PreparedHiapiRequest {
+export function prepareHiapiRequest(request: HiapiRequest, baseUrlValue = 'https://api.hiapi.sh'): PreparedHiapiRequest {
   const baseUrl = assertSafeBaseUrl(baseUrlValue);
   const endpoint = `${baseUrl}${request.endpoint}`;
   const bodyJson = canonicalJson(request.body);
