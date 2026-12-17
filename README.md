@@ -1,5 +1,7 @@
 # AI Video Workflows: Product Images to Video Ads
 
+> **New · Built with HiAPI (Dec 16–24):** [Awesome GPT-6.3 (Astra) — 30+ real cases & prompts](https://github.com/HiAPIAI/awesome-gpt-6.3) (submit a project for $10–$60 in HiAPI credits) · [Install all HiAPI Agent Skills →](https://github.com/HiAPIAI/hiapi-skills) · [Try 130+ models on HiAPI →](https://hiapi.ai/en?utm_source=github&utm_medium=readme&utm_campaign=awesome-ai-video-workflows)
+
 This repository was renamed from `awesome-ai-product-video-workflows` after
 absorbing the app-demo, live-action, and Blender previs workflow domains. The
 old GitHub URL remains a redirect for existing installs.

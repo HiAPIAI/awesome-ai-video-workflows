@@ -1,5 +1,7 @@
 # AI 视频工作流：从商品图到广告视频
 
+> **最新 · Built with HiAPI 征集（12 月 16–24 日）：** [Awesome GPT-6.3 (Astra) 30+ 真实案例与提示词](https://github.com/HiAPIAI/awesome-gpt-6.3)（入选赠 $10–$60 HiAPI 额度） · [一站式安装 HiAPI Agent Skills →](https://github.com/HiAPIAI/hiapi-skills) · [在 HiAPI 试跑 130+ 模型 →](https://hiapi.ai/zh?utm_source=github&utm_medium=readme&utm_campaign=awesome-ai-video-workflows)
+
 本仓库由 `awesome-ai-product-video-workflows` 改名而来，已吸收 App Demo、真人实拍和 Blender 预演三个内容域。旧 GitHub 地址会保留重定向，已有安装不受影响。
 
 ![从商品图、商业主视觉到竖屏电商广告视频的 AI 商品视频工作流](assets/ai-product-video-workflows-social-preview.jpg)
