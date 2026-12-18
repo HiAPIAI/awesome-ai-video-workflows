@@ -133,6 +133,17 @@
       "adoption": "method-only",
       "summary_en": "A growing library of production skills for motion direction, product and website videos, reference recreation, openers, and QA.",
       "summary_zh": "持续增长的视频制作技能库，覆盖动效导演、商品与网站视频、参考复刻、片头和质检。"
+    },
+    {
+      "name": "NeoUGC Agent Skills",
+      "repo": "neougc/agent-skills",
+      "url": "https://github.com/neougc/agent-skills",
+      "stars": 2,
+      "license": "MIT",
+      "category": "agent-media-skills",
+      "adoption": "workflow-reference",
+      "summary_en": "Agent skills for planning short UGC ad formulas, pulling upfront per-scene USD quotes, and splitting reference ads shot by shot.",
+      "summary_zh": "面向 Agent 的短 UGC 广告技能库，覆盖脚本结构规划、生成前按镜头美元报价与参考视频逐镜拆解。"
     }
   ]
 }
