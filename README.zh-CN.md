@@ -105,6 +105,7 @@ npx -y github:HiAPIAI/awesome-ai-video-workflows -y
 - [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo)：脚本、配音、字幕、音乐、横竖版和视频合成
 - [Short Video Factory](https://github.com/YILS-LIN/short-video-factory)：商品营销与批量短视频工作流
 - [Video ShotCraft](https://github.com/Vincentwei1021/video-shotcraft)：产品镜头卡、动效预览和制作模板
+- [Kling MCP](https://github.com/AceDataCloud/KlingMCP)：商品图转视频及任务查回，生成使用按量计费的 API
 - [Generative Media Skills](https://github.com/SamurAIGPT/Generative-Media-Skills)：Agent 化图像、视频和音频配方
 - [OpenShorts](https://github.com/mutonby/openshorts)：商品调研、Hook、AI 演员、字幕、渲染和质检
 - [TVC Director](https://github.com/Ethanxwang/tvc-director)：商品多视图、分镜、关键帧和视频脚本
