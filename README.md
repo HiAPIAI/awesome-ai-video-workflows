@@ -117,6 +117,7 @@ This repository does not start from a blank slate. The current research combines
 
 - [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) for the script, voice, subtitle, music, aspect-ratio, and assembly pipeline
 - [Short Video Factory](https://github.com/YILS-LIN/short-video-factory) for product-marketing and batch short-video workflows
+- [Kling MCP](https://github.com/AceDataCloud/KlingMCP) for the product-photo-to-video step and task lookup through a metered API
 - [Video ShotCraft](https://github.com/Vincentwei1021/video-shotcraft) for product shot recipes, motion previews, and production templates
 - [Generative Media Skills](https://github.com/SamurAIGPT/Generative-Media-Skills) for agent-ready image, video, and audio recipe patterns
 - [OpenShorts](https://github.com/mutonby/openshorts) for product research, hooks, AI actors, captions, rendering, and QC

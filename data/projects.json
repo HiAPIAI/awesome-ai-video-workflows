@@ -133,6 +133,18 @@
       "adoption": "method-only",
       "summary_en": "A growing library of production skills for motion direction, product and website videos, reference recreation, openers, and QA.",
       "summary_zh": "持续增长的视频制作技能库，覆盖动效导演、商品与网站视频、参考复刻、片头和质检。"
+    },
+    {
+      "name": "Kling MCP",
+      "repo": "AceDataCloud/KlingMCP",
+      "url": "https://github.com/AceDataCloud/KlingMCP",
+      "stars": 1,
+      "verified_at": "2026-12-21",
+      "license": "MIT",
+      "category": "ecommerce-video",
+      "adoption": "workflow-reference",
+      "summary_en": "A callable step for turning a product photo and title into a video, with task lookup to resume a pending job. Its open-source MCP client uses a metered hosted API for generation.",
+      "summary_zh": "把商品图和标题交给商品视频工具，按任务 ID 查回待处理任务。MCP 客户端开源，视频生成使用按量计费的云端 API。"
     }
   ]
 }
