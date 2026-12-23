@@ -133,6 +133,17 @@
       "adoption": "method-only",
       "summary_en": "A growing library of production skills for motion direction, product and website videos, reference recreation, openers, and QA.",
       "summary_zh": "持续增长的视频制作技能库，覆盖动效导演、商品与网站视频、参考复刻、片头和质检。"
+    },
+    {
+      "name": "MartLLM",
+      "repo": "AL-Global-Org/martllm",
+      "url": "https://github.com/AL-Global-Org/martllm",
+      "stars": 1,
+      "license": "MIT",
+      "category": "product-video-shots",
+      "adoption": "method-only",
+      "summary_en": "An MCP plugin and CLI over a paid commerce media API: product image in, product shots and five-second product clips out, each call quoted first.",
+      "summary_zh": "基于付费电商影像 API 的 MCP 插件与 CLI：输入商品图，输出产品图与五秒产品短片，每次调用先给报价。"
     }
   ]
 }
