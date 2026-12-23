@@ -24,6 +24,7 @@ No upstream code or third-party media is copied into this repository.
 | [heygen-com/hyperframes-launches](https://github.com/heygen-com/hyperframes-launches) | 331 | no root license found | public product-launch compositions and project layouts | study only; do not copy assets or code |
 | [Ethanxwang/tvc-director](https://github.com/Ethanxwang/tvc-director) | 264 | MIT | brief to product views, storyboards, keyframes, video scripts | workflow reference |
 | [Anil-matcha/Open-AI-UGC](https://github.com/Anil-matcha/Open-AI-UGC) | 207 | MIT | AI actors, multi-image references, video tasks, deployment | workflow reference |
+| [AL-Global-Org/martllm](https://github.com/AL-Global-Org/martllm) | 1 | MIT | product shots and five-second product clips over an API, with a quote before each call | method-only; the API is paid, the plugin and CLI are not |
 
 The machine-readable snapshot is in [`data/projects.json`](../data/projects.json).
 
