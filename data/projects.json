@@ -133,6 +133,17 @@
       "adoption": "method-only",
       "summary_en": "A growing library of production skills for motion direction, product and website videos, reference recreation, openers, and QA.",
       "summary_zh": "持续增长的视频制作技能库，覆盖动效导演、商品与网站视频、参考复刻、片头和质检。"
+    },
+    {
+      "name": "DeCadre MCP Skill",
+      "repo": "aisflows/decadre-mcp-skill",
+      "url": "https://github.com/aisflows/decadre-mcp-skill",
+      "stars": 0,
+      "license": "MIT (skill & plugin manifests only; hosted backend is closed-source SaaS)",
+      "category": "agent-media-skills",
+      "adoption": "method-only",
+      "summary_en": "Zero-media Agent Skill and plugin manifests for connecting Claude Code, Codex, Cursor, and Antigravity to the hosted DeCadre Remote HTTP MCP server to analyze reference ads (<=210s) into Image/Video/Audio AI prompts, .cube LUT, LUFS/BPM beat grid, and CapCut/Resolve/Premiere/Final Cut/Remotion/HyperFrames/FFmpeg/Blender timelines.",
+      "summary_zh": "零媒体文件 Agent Skill 与插件清单，用于将 Claude Code、Codex、Cursor 和 Antigravity 连接到托管的 DeCadre Remote HTTP MCP，将参考广告视频（<=210s）分析为画面/视频/音频 AI 提示词、.cube LUT、LUFS/BPM 节拍表及 CapCut/Resolve/Premiere/Final Cut/Remotion/HyperFrames/FFmpeg/Blender 时间线。"
     }
   ]
 }
